@@ -3,12 +3,13 @@
   "package": "de.derdavidoo.hugosmptweaks.mixin.client",
   "compatibilityLevel": "JAVA_21",
   "client": [
+    "ChatFilterMixin",
     "ExampleClientMixin"
   ],
   "injectors": {
     "defaultRequire": 1
   },
   "mixins": [
-    "PricePerItem"
+    "PricePerItemMixin"
   ]
 }
