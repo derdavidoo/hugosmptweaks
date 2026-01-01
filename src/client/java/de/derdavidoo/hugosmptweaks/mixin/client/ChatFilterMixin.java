@@ -1,6 +1,7 @@
 package de.derdavidoo.hugosmptweaks.mixin.client;
 
 import de.derdavidoo.hugosmptweaks.ChatFilterRule;
+import de.derdavidoo.hugosmptweaks.ConfigManager;
 import de.derdavidoo.hugosmptweaks.ModConfig;
 import net.minecraft.client.gui.components.ChatComponent;
 import net.minecraft.network.chat.Component;
@@ -15,10 +16,10 @@ import java.awt.*;
 public class ChatFilterMixin {
 
     public ChatFilterRule[] RULES = new ChatFilterRule[]{
-            new ChatFilterRule("[HugoSMP]",() -> ModConfig.systemChatEnabled),
-            new ChatFilterRule("[Nachricht]",() -> ModConfig.msgChatEnabled),
-            new ChatFilterRule("[Freunde]",() -> ModConfig.friendChatEnabled),
-            new ChatFilterRule("[Clan]",() -> ModConfig.clanChatEnabled),
+            new ChatFilterRule("[HugoSMP]",() -> ConfigManager.CONFIG.systemChatEnabled),
+            new ChatFilterRule("[Nachricht]",() -> ConfigManager.CONFIG.msgChatEnabled),
+            new ChatFilterRule("[Freunde]",() -> ConfigManager.CONFIG.friendChatEnabled),
+            new ChatFilterRule("[Clan]",() -> ConfigManager.CONFIG.clanChatEnabled),
     };
 
     public boolean isPublicChat(ChatFilterRule[] rules, String messageText){
@@ -35,7 +36,7 @@ public class ChatFilterMixin {
         System.out.println(messageText);
 
         if (isPublicChat(RULES,messageText)){
-            if (ModConfig.publicChatEnabled) return;
+            if (ConfigManager.CONFIG.publicChatEnabled) return;
             else ci.cancel();
         }
 

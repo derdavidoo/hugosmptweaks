@@ -20,6 +20,9 @@
 		],
 		"client": [
 			"de.derdavidoo.hugosmptweaks.HugoSMPTweaksClient"
+		],
+		"modmenu": [
+			"de.derdavidoo.hugosmptweaks.ModMenuIntegration"
 		]
 	},
 	"mixins": [
@@ -33,6 +36,7 @@
 		"fabricloader": ">=0.18.4",
 		"minecraft": "~1.21.4",
 		"java": ">=21",
-		"fabric-api": "*"
+		"fabric-api": "*",
+		"yet_another_config_lib_v3": ">=3.8.1"
 	}
 }

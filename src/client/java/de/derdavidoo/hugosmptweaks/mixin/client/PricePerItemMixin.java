@@ -1,5 +1,6 @@
 package de.derdavidoo.hugosmptweaks.mixin.client;
 
+import de.derdavidoo.hugosmptweaks.ConfigManager;
 import de.derdavidoo.hugosmptweaks.ModConfig;
 import de.derdavidoo.hugosmptweaks.PricePerItemRule;
 import net.minecraft.network.chat.Component;
@@ -16,8 +17,8 @@ import java.util.Locale;
 public class PricePerItemMixin {
 
     public PricePerItemRule[] RULES = new PricePerItemRule[]{
-            new PricePerItemRule("Wert:","Pro Item: ", () -> ModConfig.valuePerItemColor, 0xFFAAAAAA, () -> ModConfig.valuePerItemEnabled),
-            new PricePerItemRule("Preis:","Pro Item: ",() -> ModConfig.ahPerItemColor, 0xFFFFFFFF, () -> ModConfig.ahPerItemEnabled),
+            new PricePerItemRule("Wert:","Pro Item: ", () -> ConfigManager.CONFIG.valuePerItemColor, 0xFFAAAAAA, () -> ConfigManager.CONFIG.valuePerItemEnabled),
+            new PricePerItemRule("Preis:","Pro Item: ",() -> ConfigManager.CONFIG.ahPerItemColor, 0xFFFFFFFF, () -> ConfigManager.CONFIG.ahPerItemEnabled),
     };
 
 
@@ -25,7 +26,7 @@ public class PricePerItemMixin {
     @Inject(method = "getTooltipLines", at = @At("RETURN"))
     public void addLineToTooltip(CallbackInfoReturnable<List<Component>> cir){
 
-        if (ModConfig.pricePerItemEnabled){
+        if (ConfigManager.CONFIG.pricePerItemEnabled){
 
             ItemStack itemStack = (ItemStack) (Object) this;
             int itemCount = itemStack.getCount();
@@ -36,7 +37,7 @@ public class PricePerItemMixin {
 
                 for (PricePerItemRule currentRule : RULES) {
                     String currentLineString = currentLine.getString();
-                    if (!currentLineString.startsWith(currentRule.triggerText)) continue;
+                    if (!currentLineString.startsWith(currentRule.triggerText) || !currentRule.isEnabled()) continue;
 
                     String onlyDigitsString = currentLineString.replaceAll("[^0-9.,]", "").replace(",", "");
                     double stackPrice;
