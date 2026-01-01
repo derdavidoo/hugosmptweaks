@@ -16,8 +16,8 @@ import java.util.Locale;
 public class PricePerItemMixin {
 
     public PricePerItemRule[] RULES = new PricePerItemRule[]{
-            new PricePerItemRule("Wert:","Pro Item: ", ModConfig.valuePerItemColor, 0xFFAAAAAA),
-            new PricePerItemRule("Preis:","Pro Item: ", ModConfig.ahPerItemColor, 0xFFFFFFFF),
+            new PricePerItemRule("Wert:","Pro Item: ", () -> ModConfig.valuePerItemColor, 0xFFAAAAAA, () -> ModConfig.valuePerItemEnabled),
+            new PricePerItemRule("Preis:","Pro Item: ",() -> ModConfig.ahPerItemColor, 0xFFFFFFFF, () -> ModConfig.ahPerItemEnabled),
     };
 
 
@@ -54,8 +54,8 @@ public class PricePerItemMixin {
                     }
 
                     Component pricePerItemLine = Component.literal(currentRule.label).withColor(currentRule.labelColor)
-                            .append(Component.literal("$").withColor(currentRule.moneyColor))
-                            .append(Component.literal(formattedPricePerItem).withColor(currentRule.moneyColor));
+                            .append(Component.literal("$").withColor(currentRule.getMoneyColor()))
+                            .append(Component.literal(formattedPricePerItem).withColor(currentRule.getMoneyColor()));
 
                     TooltipLines.add(i + 1, pricePerItemLine);
                     i++;

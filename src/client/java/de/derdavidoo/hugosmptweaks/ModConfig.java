@@ -1,12 +1,10 @@
 package de.derdavidoo.hugosmptweaks;
 
-import com.mojang.blaze3d.platform.InputConstants;
-import net.minecraft.client.KeyMapping;
-import org.lwjgl.glfw.GLFW;
-
 public class ModConfig {
 
     public static boolean pricePerItemEnabled = true;
+    public static boolean ahPerItemEnabled = true;
+    public static boolean valuePerItemEnabled = true;
     public static int ahPerItemColor = 0xFFFFAA00;
     public static int valuePerItemColor = 0xFF55FFFF;
 

@@ -15,10 +15,10 @@ import java.awt.*;
 public class ChatFilterMixin {
 
     public ChatFilterRule[] RULES = new ChatFilterRule[]{
-            new ChatFilterRule("[HugoSMP]",ModConfig.systemChatEnabled),
-            new ChatFilterRule("[Nachricht]",ModConfig.msgChatEnabled),
-            new ChatFilterRule("[Freunde]",ModConfig.friendChatEnabled),
-            new ChatFilterRule("[Clan]", ModConfig.clanChatEnabled),
+            new ChatFilterRule("[HugoSMP]",() -> ModConfig.systemChatEnabled),
+            new ChatFilterRule("[Nachricht]",() -> ModConfig.msgChatEnabled),
+            new ChatFilterRule("[Freunde]",() -> ModConfig.friendChatEnabled),
+            new ChatFilterRule("[Clan]",() -> ModConfig.clanChatEnabled),
     };
 
     public boolean isPublicChat(ChatFilterRule[] rules, String messageText){
@@ -40,7 +40,7 @@ public class ChatFilterMixin {
         }
 
         for (ChatFilterRule currentRule : RULES){
-            if (!currentRule.enabled && messageText.contains(currentRule.triggerText)) ci.cancel();
+            if (!currentRule.isEnabled() && messageText.contains(currentRule.triggerText)) ci.cancel();
         }
     }
 }
