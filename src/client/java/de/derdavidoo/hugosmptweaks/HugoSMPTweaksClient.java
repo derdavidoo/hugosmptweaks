@@ -10,7 +10,6 @@ import java.nio.file.Path;
 
 public class HugoSMPTweaksClient implements ClientModInitializer {
 
-	public static final Logger LOGGER = LoggerFactory.getLogger("hugosmp-tweaks");
 	public static final Path CONFIG_FILE = FabricLoader.getInstance().getConfigDir().resolve("hugosmptweaks.json");
 
 	@Override

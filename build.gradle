@@ -24,7 +24,7 @@ loom {
 	splitEnvironmentSourceSets()
 
 	mods {
-		"hugosmp-tweaks" {
+		"hugosmptweaks" {
 			sourceSet sourceSets.main
 			sourceSet sourceSets.client
 		}

@@ -1,6 +1,6 @@
 {
 	"schemaVersion": 1,
-	"id": "hugosmp-tweaks",
+	"id": "hugosmptweaks",
 	"version": "${version}",
 	"name": "HugoSMP Tweaks",
 	"description": "Client-side quality-of-life tweaks for the HugoSMP server.",
@@ -9,7 +9,7 @@
 	],
 	"contact": {},
 	"license": "MIT",
-	"icon": "assets/hugosmp-tweaks/icon.png",
+	"icon": "assets/hugosmptweaks/icon.png",
 	"environment": "client",
 	"entrypoints": {
 		"main": [
@@ -23,9 +23,9 @@
 		]
 	},
 	"mixins": [
-		"hugosmp-tweaks.mixins.json",
+		"hugosmptweaks.mixins.json",
 		{
-			"config": "hugosmp-tweaks.client.mixins.json",
+			"config": "hugosmptweaks.client.mixins.json",
 			"environment": "client"
 		}
 	],
