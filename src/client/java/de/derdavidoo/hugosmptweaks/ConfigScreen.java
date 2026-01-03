@@ -56,7 +56,7 @@ public class ConfigScreen {
                                 .option(Option.<Boolean>createBuilder()
                                         .name(Component.literal("Wert pro Item im Tooltip"))
                                         .description(OptionDescription.createBuilder()
-                                                .text(Component.literal("Durch das aktivieren dieser Optionen wird neben dem Selling-Wert des aktuellen Stacks auch der Preis eines einzelnen Items angezeigt"))
+                                                .text(Component.literal("Durch das Aktivieren dieser Option wird neben dem Selling-Wert des aktuellen Stacks auch der Preis eines einzelnen Items angezeigt"))
                                                 .build()
                                         )
                                         .binding(
@@ -99,7 +99,7 @@ public class ConfigScreen {
                                 .option(Option.<Boolean>createBuilder()
                                         .name(Component.literal("System messages"))
                                         .description(OptionDescription.createBuilder()
-                                                .text(Component.literal("Durch diese Option werden Systemnachriten bezüglich homes, money, commands etc. versteckt / angezeigt. Betroffene Nachrichten tragen den Tag [HugoSMP]."))
+                                                .text(Component.literal("Durch diese Option werden Systemnachrichten bezüglich homes, money, commands etc. versteckt / angezeigt. Betroffene Nachrichten tragen den Tag [HugoSMP]."))
                                                 .build()
                                         )
                                         .binding(
@@ -138,7 +138,7 @@ public class ConfigScreen {
                                 .option(Option.<Boolean>createBuilder()
                                         .name(Component.literal("Friend messages"))
                                         .description(OptionDescription.createBuilder()
-                                                .text(Component.literal("Durch diese Option werden Nachrichten bezüglich des Friend-System versteckt / angezeigt. Betroffene Nachrichten tragen den Tag [Freunde]."))
+                                                .text(Component.literal("Durch diese Option werden Nachrichten bezüglich des Friend-Systems versteckt / angezeigt. Betroffene Nachrichten tragen den Tag [Freunde]."))
                                                 .build()
                                         )
                                         .binding(
