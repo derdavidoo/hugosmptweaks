@@ -3,17 +3,14 @@
 	"id": "hugosmp-tweaks",
 	"version": "${version}",
 	"name": "HugoSMP Tweaks",
-	"description": "This is an example description! Tell everyone what your mod is about!",
+	"description": "Client-side quality-of-life tweaks for the HugoSMP server.",
 	"authors": [
-		"Me!"
+		"DerDavidoo"
 	],
-	"contact": {
-		"homepage": "https://fabricmc.net/",
-		"sources": "https://github.com/FabricMC/fabric-example-mod"
-	},
-	"license": "CC0-1.0",
+	"contact": {},
+	"license": "MIT",
 	"icon": "assets/hugosmp-tweaks/icon.png",
-	"environment": "*",
+	"environment": "client",
 	"entrypoints": {
 		"main": [
 			"de.derdavidoo.hugosmptweaks.HugoSMPTweaks"
