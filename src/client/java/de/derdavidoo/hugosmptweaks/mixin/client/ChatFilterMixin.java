@@ -3,6 +3,7 @@ package de.derdavidoo.hugosmptweaks.mixin.client;
 import de.derdavidoo.hugosmptweaks.ChatFilterRule;
 import de.derdavidoo.hugosmptweaks.ConfigManager;
 import de.derdavidoo.hugosmptweaks.ModConfig;
+import de.derdavidoo.hugosmptweaks.ServerCheck;
 import net.minecraft.client.gui.components.ChatComponent;
 import net.minecraft.network.chat.Component;
 import org.spongepowered.asm.mixin.Mixin;
@@ -31,6 +32,7 @@ public class ChatFilterMixin {
 
     @Inject(method = "addMessage(Lnet/minecraft/network/chat/Component;)V", at = @At("HEAD"), cancellable = true)
     private void filterChat(Component message, CallbackInfo ci){
+        if (!ServerCheck.isHugoSMP()) return;
 
         String messageText = message.getString();
         System.out.println(messageText);

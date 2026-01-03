@@ -3,6 +3,7 @@ package de.derdavidoo.hugosmptweaks.mixin.client;
 import de.derdavidoo.hugosmptweaks.ConfigManager;
 import de.derdavidoo.hugosmptweaks.ModConfig;
 import de.derdavidoo.hugosmptweaks.PricePerItemRule;
+import de.derdavidoo.hugosmptweaks.ServerCheck;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
@@ -26,10 +27,11 @@ public class PricePerItemMixin {
     @Inject(method = "getTooltipLines", at = @At("RETURN"))
     public void addLineToTooltip(CallbackInfoReturnable<List<Component>> cir){
 
-        if (ConfigManager.CONFIG.pricePerItemEnabled){
+        ItemStack itemStack = (ItemStack) (Object) this;
+        int itemCount = itemStack.getCount();
 
-            ItemStack itemStack = (ItemStack) (Object) this;
-            int itemCount = itemStack.getCount();
+        if (ConfigManager.CONFIG.pricePerItemEnabled && ServerCheck.isHugoSMP() && itemCount > 1){
+
             List<Component> TooltipLines = cir.getReturnValue();
 
             for (int i = 1; i < TooltipLines.size(); i++) {
