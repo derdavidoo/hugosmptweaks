@@ -21,6 +21,8 @@ public class ChatFilterMixin {
             new ChatFilterRule("[Nachricht]",() -> ConfigManager.CONFIG.msgChatEnabled),
             new ChatFilterRule("[Freunde]",() -> ConfigManager.CONFIG.friendChatEnabled),
             new ChatFilterRule("[Clan]",() -> ConfigManager.CONFIG.clanChatEnabled),
+
+            // TODO: filter adden wenn ein spieler Items verkauft / kauft. -> Zählen noch zu public chat
     };
 
     public boolean isPublicChat(ChatFilterRule[] rules, String messageText){

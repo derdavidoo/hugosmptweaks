@@ -7,7 +7,10 @@
 	"authors": [
 		"DerDavidoo"
 	],
-	"contact": {},
+	"contact": {
+		"sources": "https://github.com/derdavidoo/hugosmptweaks",
+		"issues": "https://github.com/derdavidoo/hugosmptweaks/issues"
+	},
 	"license": "MIT",
 	"icon": "assets/hugosmptweaks/icon.png",
 	"environment": "client",
