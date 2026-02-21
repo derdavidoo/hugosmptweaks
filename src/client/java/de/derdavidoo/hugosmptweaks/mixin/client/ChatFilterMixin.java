@@ -21,13 +21,17 @@ public class ChatFilterMixin {
             new ChatFilterRule("[Nachricht]",() -> ConfigManager.CONFIG.msgChatEnabled),
             new ChatFilterRule("[Freunde]",() -> ConfigManager.CONFIG.friendChatEnabled),
             new ChatFilterRule("[Clan]",() -> ConfigManager.CONFIG.clanChatEnabled),
+            new ChatFilterRule("[Debug]", () -> true)
 
             // TODO: filter adden wenn ein spieler Items verkauft / kauft. -> Zählen noch zu public chat
+            // TODO: Man sieht gelistete homes bei /homes nicht wenn public chat aus
+            // TODO: Man sieht seine eigenen msgs nich wenn pub chat aus
+            // TODO: [Info] Tag
     };
 
     public boolean isPublicChat(ChatFilterRule[] rules, String messageText){
         for(ChatFilterRule currentRule : rules){
-            if (messageText.contains(currentRule.triggerText)) return false;
+            if (messageText.startsWith(currentRule.triggerText)) return false;
         }
         return true;
     }
@@ -45,7 +49,8 @@ public class ChatFilterMixin {
         }
 
         for (ChatFilterRule currentRule : RULES){
-            if (!currentRule.isEnabled() && messageText.contains(currentRule.triggerText)) ci.cancel();
+            if (!currentRule.isEnabled() && messageText.startsWith(currentRule.triggerText)) ci.cancel();
         }
+
     }
 }
