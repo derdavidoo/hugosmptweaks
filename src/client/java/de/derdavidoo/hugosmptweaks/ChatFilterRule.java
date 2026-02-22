@@ -1,13 +1,14 @@
 package de.derdavidoo.hugosmptweaks;
 
 import java.util.function.Supplier;
+import java.util.regex.Pattern;
 
 public class ChatFilterRule {
-    public String triggerText;
+    public Pattern pattern;
     public Supplier<Boolean> enabled;
 
-    public ChatFilterRule(String triggerText, Supplier<Boolean> enabled){
-        this.triggerText = triggerText;
+    public ChatFilterRule(Pattern pattern, Supplier<Boolean> enabled){
+        this.pattern = pattern;
         this.enabled = enabled;
     }
 
