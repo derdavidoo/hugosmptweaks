@@ -81,18 +81,16 @@ public class ChatFilterMixin {
     @Unique
     private boolean shouldCancel(String messageText) {
         Pattern ownMessage = getOwnMsgPattern();
-        if (ownMessage != null && ownMessage.matcher(messageText).matches()) {
+        if (ownMessage != null && ownMessage.matcher(messageText).find()) {
             return false;
         }
 
-        // 2) Public chat rule
         if (isPublicChat(RULES, messageText)) {
             return !ConfigManager.CONFIG.publicChatEnabled;
         }
 
-        // 3) Regeln durchgehen
         for (ChatFilterRule currentRule : RULES) {
-            if (!currentRule.isEnabled() && currentRule.pattern.matcher(messageText).matches()) return true;
+            if (!currentRule.isEnabled() && currentRule.pattern.matcher(messageText).find()) return true;
         }
         return false;
     }
@@ -101,12 +99,12 @@ public class ChatFilterMixin {
     private boolean isPublicChat(ChatFilterRule[] rules, String messageText) {
         // Wenn irgendeine Regel matcht -> nicht public
         for (ChatFilterRule currentRule : rules) {
-            if (currentRule.pattern.matcher(messageText).matches()) return false;
+            if (currentRule.pattern.matcher(messageText).find()) return false;
         }
 
         // Auch "eigene Nachricht" zählt als nicht public (damit public-chat-toggle sie nicht killt)
         Pattern own = getOwnMsgPattern();
-        if (own != null && own.matcher(messageText).matches()) return false;
+        if (own != null && own.matcher(messageText).find()) return false;
 
         return true;
     }

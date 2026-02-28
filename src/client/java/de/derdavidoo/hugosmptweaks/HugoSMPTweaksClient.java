@@ -15,6 +15,7 @@ public class HugoSMPTweaksClient implements ClientModInitializer {
 
 	@Override
 	public void onInitializeClient() {
+		Keybinds.register();
 		ConfigManager.load(CONFIG_FILE);
 
 		ClientSendMessageEvents.MODIFY_COMMAND.register((command) -> {

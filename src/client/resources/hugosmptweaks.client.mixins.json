@@ -4,7 +4,8 @@
   "compatibilityLevel": "JAVA_21",
   "client": [
     "ChatFilterMixin",
-    "ExampleClientMixin"
+    "ExampleClientMixin",
+    "TpaRequestMixin"
   ],
   "injectors": {
     "defaultRequire": 1
