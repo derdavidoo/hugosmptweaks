@@ -1,37 +1,41 @@
-package de.derdavidoo.hugosmptweaks;
+package de.derdavidoo.hugosmptweaks.config;
 
-import dev.isxander.yacl3.api.*;
+import de.derdavidoo.hugosmptweaks.HugoSMPTweaksClient;
+import dev.isxander.yacl3.api.ConfigCategory;
+import dev.isxander.yacl3.api.Option;
+import dev.isxander.yacl3.api.OptionDescription;
+import dev.isxander.yacl3.api.OptionGroup;
+import dev.isxander.yacl3.api.YetAnotherConfigLib;
 import dev.isxander.yacl3.api.controller.BooleanControllerBuilder;
 import dev.isxander.yacl3.api.controller.ColorControllerBuilder;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
-import java.awt.*;
+import java.awt.Color;
 
 public class ConfigScreen {
 
-    private static Color intToColor(int argb){
+    private static Color intToColor(int argb) {
         return new Color(argb, true);
     }
 
-    private static int colorToInt(Color color){
+    private static int colorToInt(Color color) {
         return color.getRGB();
     }
 
     public static Screen create(Screen parent) {
         return YetAnotherConfigLib.createBuilder()
-                .title(Component.literal("HugoSMP Tweaks"))
+                .title(Component.translatable("title.hugosmptweaks.config"))
                 .save(() -> ConfigManager.save(HugoSMPTweaksClient.CONFIG_FILE))
                 .category(ConfigCategory.createBuilder()
-                        .name(Component.literal("Preise von Items"))
+                        .name(Component.translatable("category.hugosmptweaks.pricing"))
                         .group(OptionGroup.createBuilder()
-                                .name(Component.literal("Stückpreis von Items im Auktionshaus"))
+                                .name(Component.translatable("group.hugosmptweaks.pricing.ah"))
                                 .option(Option.<Boolean>createBuilder()
-                                        .name(Component.literal("Preis pro Item im Auktionshaus"))
+                                        .name(Component.translatable("option.hugosmptweaks.pricing.ah_per_item.name"))
                                         .description(OptionDescription.createBuilder()
-                                                .text(Component.literal("Durch diese Option wird neben dem Preis des ganzen Stacks auch der Preis pro einzelnes Item im Auktionshaus angezeigt."))
-                                                .text(Component.literal("Es wird ein einfacherer Preisvergleich ermöglicht."))
-
+                                                .text(Component.translatable("option.hugosmptweaks.pricing.ah_per_item.desc1"))
+                                                .text(Component.translatable("option.hugosmptweaks.pricing.ah_per_item.desc2"))
                                                 .build()
                                         )
                                         .binding(
@@ -42,7 +46,7 @@ public class ConfigScreen {
                                         .controller(BooleanControllerBuilder::create)
                                         .build())
                                 .option(Option.<Color>createBuilder()
-                                        .name(Component.literal("Farbe des Betrags"))
+                                        .name(Component.translatable("option.hugosmptweaks.pricing.ah_color.name"))
                                         .binding(
                                                 intToColor(0xFFFFAA00),
                                                 () -> intToColor(ConfigManager.CONFIG.ahPerItemColor),
@@ -52,11 +56,11 @@ public class ConfigScreen {
                                 .build()
                         )
                         .group(OptionGroup.createBuilder()
-                                .name(Component.literal("Stückpreis im Stack von Items im Inventar"))
+                                .name(Component.translatable("group.hugosmptweaks.pricing.inv"))
                                 .option(Option.<Boolean>createBuilder()
-                                        .name(Component.literal("Wert pro Item im Tooltip"))
+                                        .name(Component.translatable("option.hugosmptweaks.pricing.value_per_item.name"))
                                         .description(OptionDescription.createBuilder()
-                                                .text(Component.literal("Durch das Aktivieren dieser Option wird neben dem Selling-Wert des aktuellen Stacks auch der Preis eines einzelnen Items angezeigt"))
+                                                .text(Component.translatable("option.hugosmptweaks.pricing.value_per_item.desc1"))
                                                 .build()
                                         )
                                         .binding(
@@ -68,7 +72,7 @@ public class ConfigScreen {
                                         .build())
 
                                 .option(Option.<Color>createBuilder()
-                                        .name(Component.literal("Farbe des Betrags"))
+                                        .name(Component.translatable("option.hugosmptweaks.pricing.value_color.name"))
                                         .binding(
                                                 intToColor(0xFF55FFFF),
                                                 () -> intToColor(ConfigManager.CONFIG.valuePerItemColor),
@@ -77,16 +81,28 @@ public class ConfigScreen {
                                         .build())
                                 .build()
                         )
+                        .option(Option.<Boolean>createBuilder()
+                                .name(Component.translatable("option.hugosmptweaks.pricing.enable.name"))
+                                .description(OptionDescription.createBuilder()
+                                        .text(Component.translatable("option.hugosmptweaks.pricing.enable.desc1"))
+                                        .build())
+                                .binding(
+                                        true,
+                                        () -> ConfigManager.CONFIG.pricePerItemEnabled,
+                                        v -> ConfigManager.CONFIG.pricePerItemEnabled = v
+                                )
+                                .controller(BooleanControllerBuilder::create)
+                                .build())
                         .build()
                 )
                 .category(ConfigCategory.createBuilder()
-                        .name(Component.literal("Chat Filter"))
+                        .name(Component.translatable("category.hugosmptweaks.chatfilter"))
                         .group(OptionGroup.createBuilder()
-                                .name(Component.literal("Chat Filter Einstellungen"))
+                                .name(Component.translatable("group.hugosmptweaks.chatfilter.settings"))
                                 .option(Option.<Boolean>createBuilder()
-                                        .name(Component.literal("Public Chat"))
+                                        .name(Component.translatable("option.hugosmptweaks.chat.public.name"))
                                         .description(OptionDescription.createBuilder()
-                                                .text(Component.literal("Durch diese Option wird der öffentliche Chat auf HugoSMP versteckt / angezeigt."))
+                                                .text(Component.translatable("option.hugosmptweaks.chat.public.desc1"))
                                                 .build()
                                         )
                                         .binding(
@@ -97,9 +113,9 @@ public class ConfigScreen {
                                         .controller(BooleanControllerBuilder::create)
                                         .build())
                                 .option(Option.<Boolean>createBuilder()
-                                        .name(Component.literal("System messages"))
+                                        .name(Component.translatable("option.hugosmptweaks.chat.system.name"))
                                         .description(OptionDescription.createBuilder()
-                                                .text(Component.literal("Durch diese Option werden Systemnachrichten bezüglich homes, money, commands etc. versteckt / angezeigt. Betroffene Nachrichten tragen den Tag [HugoSMP]."))
+                                                .text(Component.translatable("option.hugosmptweaks.chat.system.desc1"))
                                                 .build()
                                         )
                                         .binding(
@@ -110,9 +126,9 @@ public class ConfigScreen {
                                         .controller(BooleanControllerBuilder::create)
                                         .build())
                                 .option(Option.<Boolean>createBuilder()
-                                        .name(Component.literal("MSG messages"))
+                                        .name(Component.translatable("option.hugosmptweaks.chat.msg.name"))
                                         .description(OptionDescription.createBuilder()
-                                                .text(Component.literal("Durch diese Option werden Direktnachrichten versteckt / angezeigt. Betroffene Nachrichten tragen den Tag [Nachricht]."))
+                                                .text(Component.translatable("option.hugosmptweaks.chat.msg.desc1"))
                                                 .build()
                                         )
                                         .binding(
@@ -123,9 +139,9 @@ public class ConfigScreen {
                                         .controller(BooleanControllerBuilder::create)
                                         .build())
                                 .option(Option.<Boolean>createBuilder()
-                                        .name(Component.literal("Clan messages"))
+                                        .name(Component.translatable("option.hugosmptweaks.chat.clan.name"))
                                         .description(OptionDescription.createBuilder()
-                                                .text(Component.literal("Durch diese Option werden Nachrichten im Zusammenhang mit einem Clan versteckt / angezeigt. Betroffene Nachrichten tragen den Tag [Clan]."))
+                                                .text(Component.translatable("option.hugosmptweaks.chat.clan.desc1"))
                                                 .build()
                                         )
                                         .binding(
@@ -136,9 +152,9 @@ public class ConfigScreen {
                                         .controller(BooleanControllerBuilder::create)
                                         .build())
                                 .option(Option.<Boolean>createBuilder()
-                                        .name(Component.literal("Friend messages"))
+                                        .name(Component.translatable("option.hugosmptweaks.chat.friend.name"))
                                         .description(OptionDescription.createBuilder()
-                                                .text(Component.literal("Durch diese Option werden Nachrichten bezüglich des Friend-Systems versteckt / angezeigt. Betroffene Nachrichten tragen den Tag [Freunde]."))
+                                                .text(Component.translatable("option.hugosmptweaks.chat.friend.desc1"))
                                                 .build()
                                         )
                                         .binding(

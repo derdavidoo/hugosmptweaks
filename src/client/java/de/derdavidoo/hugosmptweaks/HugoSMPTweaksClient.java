@@ -1,12 +1,10 @@
 package de.derdavidoo.hugosmptweaks;
 
+import de.derdavidoo.hugosmptweaks.config.ConfigManager;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.message.v1.ClientSendMessageEvents;
 import net.fabricmc.loader.api.FabricLoader;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
-import java.io.IOException;
 import java.nio.file.Path;
 
 public class HugoSMPTweaksClient implements ClientModInitializer {

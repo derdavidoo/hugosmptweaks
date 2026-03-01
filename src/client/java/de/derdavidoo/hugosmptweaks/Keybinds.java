@@ -1,40 +1,23 @@
 package de.derdavidoo.hugosmptweaks;
 
 import com.mojang.blaze3d.platform.InputConstants;
+import de.derdavidoo.hugosmptweaks.config.ConfigScreen;
+import de.derdavidoo.hugosmptweaks.tpa.TpaKeybindHandler;
+import de.derdavidoo.hugosmptweaks.tpa.TpaState;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
-import net.minecraft.network.chat.Component;
 
 public class Keybinds {
 
     public static KeyMapping OPEN_CONFIG;
-    public static KeyMapping DEBUG;
     public static KeyMapping ACCEPT_TPA;
     public static KeyMapping ACCEPT_TPAHERE;
-
-    public static String lastTpaPlayer;
-    public static long lastTpaExpiresAtMs;
-    public static final long TPA_TTL_MS = 30_000;
-
-    public static void expireIfNeeded() {
-        if (lastTpaPlayer != null && System.currentTimeMillis() >= lastTpaExpiresAtMs) {
-            lastTpaPlayer = null;
-            lastTpaExpiresAtMs = 0;
-        }
-    }
 
     public static void register() {
         OPEN_CONFIG = KeyBindingHelper.registerKeyBinding(new KeyMapping(
                 "key.hugosmptweaks.open_config",
-                InputConstants.Type.KEYSYM,
-                InputConstants.UNKNOWN.getValue(),
-                "category.hugosmptweaks"
-        ));
-
-        DEBUG = KeyBindingHelper.registerKeyBinding(new KeyMapping(
-                "key.hugosmptweaks.debug",
                 InputConstants.Type.KEYSYM,
                 InputConstants.UNKNOWN.getValue(),
                 "category.hugosmptweaks"
@@ -50,10 +33,9 @@ public class Keybinds {
         ACCEPT_TPAHERE = KeyBindingHelper.registerKeyBinding(new KeyMapping(
                 "key.hugosmptweaks.accept_tpahere",
                 InputConstants.Type.KEYSYM,
-                InputConstants.KEY_RETURN,
+                InputConstants.KEY_BACKSLASH,
                 "category.hugosmptweaks"
         ));
-
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (OPEN_CONFIG.consumeClick()) {
@@ -63,29 +45,17 @@ public class Keybinds {
         });
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
-            while (DEBUG.consumeClick()) {}
-        });
-
-        ClientTickEvents.END_CLIENT_TICK.register(client -> {
-            expireIfNeeded();
+            TpaState.expireIfNeeded();
             while (ACCEPT_TPA.consumeClick()) {
-                if (Minecraft.getInstance().player != null && lastTpaPlayer != null) {
-                    Minecraft.getInstance().player.connection.sendCommand("tpaccept " + lastTpaPlayer);
-                    lastTpaPlayer = null;
-                }
+                TpaKeybindHandler.handleAccept("tpaccept");
             }
         });
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
-            expireIfNeeded();
+            TpaState.expireIfNeeded();
             while (ACCEPT_TPAHERE.consumeClick()) {
-                if (Minecraft.getInstance().player != null && lastTpaPlayer != null) {
-                    Minecraft.getInstance().player.connection.sendCommand("tpaccept " + lastTpaPlayer);
-                    lastTpaPlayer = null;
-                }
+                TpaKeybindHandler.handleAccept("tpaccept");
             }
         });
-
-
     }
 }

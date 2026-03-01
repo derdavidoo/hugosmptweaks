@@ -1,0 +1,42 @@
+{
+  "category.hugosmptweaks": "HugoSMP Tweaks",
+  "key.hugosmptweaks.open_config": "Open Config",
+  "key.hugosmptweaks.accept_tpa": "Accept TPA",
+  "key.hugosmptweaks.accept_tpahere": "Accept TPAHERE",
+
+  "title.hugosmptweaks.config": "HugoSMP Tweaks",
+
+  "category.hugosmptweaks.pricing": "Item Prices",
+  "group.hugosmptweaks.pricing.ah": "Auction House price per item",
+  "option.hugosmptweaks.pricing.ah_per_item.name": "Price per item (Auction House)",
+  "option.hugosmptweaks.pricing.ah_per_item.desc1": "Show the price per item next to the stack price in the auction house.",
+  "option.hugosmptweaks.pricing.ah_per_item.desc2": "Makes price comparison easier.",
+  "option.hugosmptweaks.pricing.ah_color.name": "Amount color",
+
+  "group.hugosmptweaks.pricing.inv": "Inventory stack price per item",
+  "option.hugosmptweaks.pricing.value_per_item.name": "Value per item in tooltip",
+  "option.hugosmptweaks.pricing.value_per_item.desc1": "Show the price per item next to the selling value of the stack.",
+  "option.hugosmptweaks.pricing.value_color.name": "Amount color",
+
+  "option.hugosmptweaks.pricing.enable.name": "Enable price-per-item feature",
+  "option.hugosmptweaks.pricing.enable.desc1": "Toggle all price-per-item calculations.",
+
+  "category.hugosmptweaks.chatfilter": "Chat Filter",
+  "group.hugosmptweaks.chatfilter.settings": "Chat filter settings",
+  "option.hugosmptweaks.chat.public.name": "Public chat",
+  "option.hugosmptweaks.chat.public.desc1": "Hide/show public chat on HugoSMP.",
+  "option.hugosmptweaks.chat.system.name": "System messages",
+  "option.hugosmptweaks.chat.system.desc1": "Hide/show system messages about homes, money, commands, etc. Tag: [HugoSMP].",
+  "option.hugosmptweaks.chat.msg.name": "Direct messages",
+  "option.hugosmptweaks.chat.msg.desc1": "Hide/show direct messages. Tag: [Nachricht].",
+  "option.hugosmptweaks.chat.clan.name": "Clan messages",
+  "option.hugosmptweaks.chat.clan.desc1": "Hide/show messages with tag [Clan].",
+  "option.hugosmptweaks.chat.friend.name": "Friend messages",
+  "option.hugosmptweaks.chat.friend.desc1": "Hide/show messages with tag [Freunde].",
+
+  "text.hugosmptweaks.tpa.title": "TPA from %s",
+  "text.hugosmptweaks.tpahere.title": "TPAHERE from %s",
+  "text.hugosmptweaks.tpa.subtitle": "Press [%s] to accept",
+
+  "text.hugosmptweaks.price_per_item.label": "Per Item: "
+}

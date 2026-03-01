@@ -1,9 +1,9 @@
 package de.derdavidoo.hugosmptweaks.mixin.client;
 
-import de.derdavidoo.hugosmptweaks.ConfigManager;
-import de.derdavidoo.hugosmptweaks.ModConfig;
-import de.derdavidoo.hugosmptweaks.PricePerItemRule;
-import de.derdavidoo.hugosmptweaks.ServerCheck;
+import de.derdavidoo.hugosmptweaks.config.ConfigManager;
+import de.derdavidoo.hugosmptweaks.pricing.PriceParser;
+import de.derdavidoo.hugosmptweaks.pricing.PricePerItemRule;
+import de.derdavidoo.hugosmptweaks.util.ServerCheck;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
@@ -18,33 +18,30 @@ import java.util.Locale;
 public class PricePerItemMixin {
 
     public PricePerItemRule[] RULES = new PricePerItemRule[]{
-            new PricePerItemRule("Wert:","Pro Item: ", () -> ConfigManager.CONFIG.valuePerItemColor, 0xFFAAAAAA, () -> ConfigManager.CONFIG.valuePerItemEnabled),
-            new PricePerItemRule("Preis:","Pro Item: ",() -> ConfigManager.CONFIG.ahPerItemColor, 0xFFFFFFFF, () -> ConfigManager.CONFIG.ahPerItemEnabled),
+            new PricePerItemRule("Wert:", "text.hugosmptweaks.price_per_item.label", () -> ConfigManager.CONFIG.valuePerItemColor, 0xFFAAAAAA, () -> ConfigManager.CONFIG.valuePerItemEnabled),
+            new PricePerItemRule("Preis:", "text.hugosmptweaks.price_per_item.label", () -> ConfigManager.CONFIG.ahPerItemColor, 0xFFFFFFFF, () -> ConfigManager.CONFIG.ahPerItemEnabled),
     };
 
-
-
     @Inject(method = "getTooltipLines", at = @At("RETURN"))
-    public void addLineToTooltip(CallbackInfoReturnable<List<Component>> cir){
+    public void addLineToTooltip(CallbackInfoReturnable<List<Component>> cir) {
 
         ItemStack itemStack = (ItemStack) (Object) this;
         int itemCount = itemStack.getCount();
 
-        if (ConfigManager.CONFIG.pricePerItemEnabled && ServerCheck.isHugoSMP() && itemCount > 1){
+        if (ConfigManager.CONFIG.pricePerItemEnabled && ServerCheck.isHugoSMP() && itemCount > 1) {
 
-            List<Component> TooltipLines = cir.getReturnValue();
+            List<Component> tooltipLines = cir.getReturnValue();
 
-            for (int i = 1; i < TooltipLines.size(); i++) {
-                Component currentLine = TooltipLines.get(i);
+            for (int i = 1; i < tooltipLines.size(); i++) {
+                Component currentLine = tooltipLines.get(i);
 
                 for (PricePerItemRule currentRule : RULES) {
                     String currentLineString = currentLine.getString();
                     if (!currentLineString.startsWith(currentRule.triggerText) || !currentRule.isEnabled()) continue;
 
-                    String onlyDigitsString = currentLineString.replaceAll("[^0-9.,]", "").replace(",", "");
                     double stackPrice;
                     try {
-                        stackPrice = Double.parseDouble(onlyDigitsString);
+                        stackPrice = PriceParser.parsePrice(currentLineString);
                     } catch (Exception e) {
                         continue;
                     }
@@ -56,11 +53,11 @@ public class PricePerItemMixin {
                         formattedPricePerItem = formattedPricePerItem.substring(0, formattedPricePerItem.length() - 3);
                     }
 
-                    Component pricePerItemLine = Component.literal(currentRule.label).withColor(currentRule.labelColor)
+                    Component pricePerItemLine = Component.translatable(currentRule.labelTranslationKey).withColor(currentRule.labelColor)
                             .append(Component.literal("$").withColor(currentRule.getMoneyColor()))
                             .append(Component.literal(formattedPricePerItem).withColor(currentRule.getMoneyColor()));
 
-                    TooltipLines.add(i + 1, pricePerItemLine);
+                    tooltipLines.add(i + 1, pricePerItemLine);
                     i++;
                     break;
                 }

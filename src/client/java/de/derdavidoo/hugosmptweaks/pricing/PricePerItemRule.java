@@ -1,28 +1,28 @@
-package de.derdavidoo.hugosmptweaks;
+package de.derdavidoo.hugosmptweaks.pricing;
 
 import java.util.function.Supplier;
 
 public class PricePerItemRule {
 
     public String triggerText;
-    public String label;
+    public String labelTranslationKey;
     public Supplier<Integer> moneyColor;
     public int labelColor;
     public Supplier<Boolean> enabled;
 
-    public PricePerItemRule(String triggerText, String label, Supplier<Integer> textColor, int labelColor, Supplier<Boolean> enabled){
+    public PricePerItemRule(String triggerText, String labelTranslationKey, Supplier<Integer> textColor, int labelColor, Supplier<Boolean> enabled) {
         this.triggerText = triggerText;
-        this.label = label;
+        this.labelTranslationKey = labelTranslationKey;
         this.moneyColor = textColor;
         this.labelColor = labelColor;
         this.enabled = enabled;
     }
 
-    public boolean isEnabled(){
+    public boolean isEnabled() {
         return enabled.get();
     }
 
-    public int getMoneyColor(){
+    public int getMoneyColor() {
         return moneyColor.get();
     }
 }

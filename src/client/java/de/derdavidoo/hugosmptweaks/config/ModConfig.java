@@ -1,4 +1,4 @@
-package de.derdavidoo.hugosmptweaks;
+package de.derdavidoo.hugosmptweaks.config;
 
 public class ModConfig {
 

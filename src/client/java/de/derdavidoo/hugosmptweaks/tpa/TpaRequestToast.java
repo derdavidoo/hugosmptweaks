@@ -1,4 +1,4 @@
-package de.derdavidoo.hugosmptweaks;
+package de.derdavidoo.hugosmptweaks.tpa;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -42,22 +42,17 @@ public class TpaRequestToast implements Toast {
         int w = width();
         int h = height();
 
-        // Hauptfläche (leicht transparent, dunkel)
         graphics.fill(0, 0, w, h, 0xCC101014);
 
-        // Rahmen
-        graphics.fill(0, 0, w, 1, 0xFF0A0A0A);          // top
-        graphics.fill(0, 0, 1, h, 0xFF0A0A0A);          // left
-        graphics.fill(0, h - 1, w, h, 0xFF0A0A0A);      // bottom
-        graphics.fill(w - 1, 0, w, h, 0xFF0A0A0A);      // right
+        graphics.fill(0, 0, w, 1, 0xFF0A0A0A);
+        graphics.fill(0, 0, 1, h, 0xFF0A0A0A);
+        graphics.fill(0, h - 1, w, h, 0xFF0A0A0A);
+        graphics.fill(w - 1, 0, w, h, 0xFF0A0A0A);
 
-        // Separator zwischen Icon und Text
         graphics.fill(26, 4, 27, h - 4, 0x553A3A3A);
 
-        // Icon
         graphics.renderItem(icon, 8, 8);
 
-        // Text
         graphics.drawString(font, title, 30, 7, 0xFFFFFF, false);
         graphics.drawString(font, subtitle, 30, 18, 0xAAAAAA, false);
     }
@@ -72,19 +67,14 @@ public class TpaRequestToast implements Toast {
         return 32;
     }
 
-    // ---- Convenience Overloads ----
-
-    /** Default icon + default duration (3000ms) */
     public static void show(Component title, Component subtitle) {
         show(title, subtitle, new ItemStack(Items.ENDER_PEARL), 3000);
     }
 
-    /** Custom icon + default duration (3000ms) */
     public static void show(Component title, Component subtitle, ItemStack icon) {
         show(title, subtitle, icon, 3000);
     }
 
-    /** Custom icon + custom duration */
     public static void show(Component title, Component subtitle, ItemStack icon, int durationMs) {
         Minecraft mc = Minecraft.getInstance();
         if (mc == null) return;
