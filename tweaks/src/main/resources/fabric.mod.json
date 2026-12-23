@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "hugosmptweaks",
+  "version": "${version}",
+  "name": "HugoSMP Tweaks",
+  "description": "Unit prices in tooltips, teleport request notifications, spawn visibility controls and a quick-buy wheel for HugoSMP.",
+  "environment": "client",
+  "mixins": [
+    "hugosmp_tweaks.client.mixins.json"
+  ],
+  "entrypoints": {
+    "client": [
+      "de.hugosmp.tweaks.HugoSmpTweaks"
+    ],
+    "voicechat": [
+      "de.hugosmp.tweaks.SpawnVoicePlugin"
+    ],
+    "modmenu": [
+      "de.hugosmp.tweaks.TweaksMenu"
+    ]
+  },
+  "depends": {
+    "minecraft": "${minecraft_version}",
+    "java": ">=25",
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": ">=${fabric_version}",
+    "yet_another_config_lib_v3": ">=3.9.12"
+  },
+  "authors": [
+    "DerDavidoo"
+  ],
+  "contact": {
+    "sources": "https://github.com/derdavidoo/hugosmptweaks",
+    "issues": "https://github.com/derdavidoo/hugosmptweaks/issues"
+  },
+  "license": "MIT",
+  "icon": "assets/hugosmptweaks/icon.png"
+}

@@ -1,0 +1,27 @@
+repositories {
+    maven {
+        url = 'https://maven.maxhenkel.de/repository/public'
+        content { includeGroup 'de.maxhenkel.voicechat' }
+    }
+    maven {
+        url = 'https://maven.isxander.dev/releases'
+        content { includeGroup 'dev.isxander' }
+    }
+    maven {
+        url = 'https://maven.terraformersmc.com/releases'
+        content { includeGroup 'com.terraformersmc' }
+    }
+}
+
+dependencies {
+    def voiceApi = 'de.maxhenkel.voicechat:voicechat-api:2.6.27'
+    compileOnly voiceApi
+    testImplementation voiceApi
+    implementation('dev.isxander:yet-another-config-lib:3.9.12+26.4-fabric') { transitive = false }
+    compileOnly('com.terraformersmc:modmenu:22.0.0-rc.3') { transitive = false }
+}
+
+
+tasks.named('jar') {
+    from(rootProject.file('LICENSE'))
+}
