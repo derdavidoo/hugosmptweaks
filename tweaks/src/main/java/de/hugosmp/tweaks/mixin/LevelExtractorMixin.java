@@ -15,7 +15,7 @@ abstract class LevelExtractorMixin {
     // Skip world rendering before the model, equipment, name tag and shadow are extracted.
     @Inject(method = "isEntityVisible", at = @At("HEAD"), cancellable = true)
     private void hugosmpTweaks$filterSpawnPlayers(Entity entity, Frustum frustum,
-            double x, double y, double z, float partialTick, long time,
+            double x, double y, double z,
             CallbackInfoReturnable<Boolean> callback) {
         if (entity instanceof RemotePlayer player && SpawnVisibility.shouldHide(player)) {
             callback.setReturnValue(false);

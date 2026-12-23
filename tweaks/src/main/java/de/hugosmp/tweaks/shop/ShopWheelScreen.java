@@ -3,7 +3,7 @@ package de.hugosmp.tweaks.shop;
 import java.util.function.Consumer;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.GuiPipeline;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
@@ -62,9 +62,9 @@ final class ShopWheelScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g) {
+    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
         int cx = width / 2, cy = height / 2, r = radius();
-        int selected = selected(g.mouseX(), g.mouseY());
+        int selected = selected(mouseX, mouseY);
         g.fill(0, 0, width, height, 0x53060B13);
         g.nextStratum();
         g.pose().pushMatrix();
@@ -100,7 +100,7 @@ final class ShopWheelScreen extends Screen {
     }
 
     private static void ring(GuiGraphicsExtractor g, Identifier id, int r) {
-        g.blit(GuiPipeline.TEXTURED, id, -r, -r, 0, 0, 2 * r, 2 * r, 2 * r, 2 * r);
+        g.blit(RenderPipelines.GUI_TEXTURED, id, -r, -r, 0, 0, 2 * r, 2 * r, 2 * r, 2 * r);
     }
 
     @Override

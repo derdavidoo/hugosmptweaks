@@ -30,7 +30,7 @@ record TpaRequest(String player, Type type) {
 
         // The clickable parent has empty text. Its children inherit the same event.
         Set<ClickEvent> actions = new HashSet<>();
-        message.visitWithoutResult((style, part) -> {
+        message.visit((style, part) -> {
             if (!part.isBlank() && style.getClickEvent() != null) actions.add(style.getClickEvent());
             return Optional.empty();
         }, Style.EMPTY);

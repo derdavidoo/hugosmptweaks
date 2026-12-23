@@ -17,8 +17,8 @@ dependencies {
     def voiceApi = 'de.maxhenkel.voicechat:voicechat-api:2.6.27'
     compileOnly voiceApi
     testImplementation voiceApi
-    implementation('dev.isxander:yet-another-config-lib:3.9.12+26.4-fabric') { transitive = false }
-    compileOnly('com.terraformersmc:modmenu:22.0.0-rc.3') { transitive = false }
+    implementation('dev.isxander:yet-another-config-lib:3.9.4+26.2-fabric') { transitive = false }
+    compileOnly('com.terraformersmc:modmenu:20.0.0') { transitive = false }
 }
 
 
