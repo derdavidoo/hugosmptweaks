@@ -1,6 +1,7 @@
 package de.hugosmp.tweaks;
 
 import java.util.List;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.RemotePlayer;
 import net.minecraft.world.level.Level;
 
@@ -9,7 +10,7 @@ public final class SpawnVisibility {
 
     public static boolean shouldHide(RemotePlayer player) {
         var config = TweaksConfig.HANDLER.instance();
-        return config.hideSpawnPlayers && matches(player, config);
+        return config.hideSpawnPlayers && HugoServer.active(Minecraft.getInstance()) && matches(player, config);
     }
 
     static boolean matches(RemotePlayer player, TweaksConfig config) {
