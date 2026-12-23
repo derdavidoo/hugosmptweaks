@@ -6,7 +6,7 @@ subprojects {
     apply plugin: 'net.fabricmc.fabric-loom'
 
     group = 'de.hugosmp.tweaks'
-    version = project.name == 'tweaks' ? '0.2' : '0.1.3'
+    version = project.name == 'tweaks' ? '0.2.1' : '0.1.3'
     base.archivesName = "hugosmp-${project.name}"
     if (project.name == "tweaks") tasks.named("jar") { archiveClassifier = "mc${minecraft_version}" }
 

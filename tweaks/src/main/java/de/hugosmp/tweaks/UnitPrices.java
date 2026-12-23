@@ -2,11 +2,9 @@ package de.hugosmp.tweaks;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
-import java.util.Locale;
 import java.util.regex.Pattern;
 import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.multiplayer.resolver.ServerAddress;
 import net.minecraft.network.chat.Component;
 
 final class UnitPrices {
@@ -17,10 +15,7 @@ final class UnitPrices {
         ItemTooltipCallback.EVENT.register((stack, context, flag, lines) -> {
             var config = TweaksConfig.HANDLER.instance();
             if (!config.pricePerItemEnabled || stack.getCount() < 2) return;
-            var server = Minecraft.getInstance().getCurrentServer();
-            if (server == null) return;
-            String host = ServerAddress.parseString(server.ip).getHost().toLowerCase(Locale.ROOT);
-            if (!host.equals("hugosmp.net") && !host.endsWith(".hugosmp.net")) return;
+            if (!HugoServer.active(Minecraft.getInstance())) return;
             for (int i = 1; i < lines.size(); i++) {
                 var match = LINE.matcher(lines.get(i).getString().strip());
                 if (!match.matches()) continue;
