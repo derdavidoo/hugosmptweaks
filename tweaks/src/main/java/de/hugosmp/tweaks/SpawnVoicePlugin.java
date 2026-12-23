@@ -35,7 +35,7 @@ public final class SpawnVoicePlugin implements VoicechatPlugin {
 
     private void refresh(Minecraft client) {
         var config = TweaksConfig.HANDLER.instance();
-        if (!config.muteSpawnVoice || client.level == null || client.player == null || client.getConnection() == null) {
+        if (!config.muteSpawnVoice || client.level == null || client.player == null || !HugoServer.active(client)) {
             muted = Set.of();
             return;
         }
