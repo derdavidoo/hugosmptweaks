@@ -9,6 +9,6 @@ HugoSMP Tweaks is a community-made client mod for players on HugoSMP. Version 0.
 
 Install **Fabric API** and **YetAnotherConfigLib (YACL)**. Use **Mod Menu** to open the settings. Both hotkeys are rebindable in Minecraft's controls.
 
-The spawn filter also applies at the same Overworld coordinates on other servers. The shop wheel sends the shop command on your current server.
+Gameplay features activate when you connect using hugosmp.net, hugosmp.de, or a subdomain of either.
 
 HugoSMP Tweaks is an independent community project. HugoSMP does not sponsor or endorse it.

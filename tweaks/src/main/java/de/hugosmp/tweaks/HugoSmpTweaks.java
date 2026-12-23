@@ -20,7 +20,7 @@ public final class HugoSmpTweaks implements ClientModInitializer {
     private TpaToast current;
 
     public static boolean isShopping() {
-        return shop != null && shop.isBuying();
+        return shop != null && shop.isBuying() && HugoServer.active(Minecraft.getInstance());
     }
 
     @Override
@@ -36,7 +36,7 @@ public final class HugoSmpTweaks implements ClientModInitializer {
         ClientTickEvents.END_CLIENT_TICK.register(this::tick);
         ClientPlayConnectionEvents.DISCONNECT.register((connection, client) -> clear());
         ClientReceiveMessageEvents.GAME.register((message, overlay) -> {
-            if (TweaksConfig.HANDLER.instance().tpaNotifications) {
+            if (HugoServer.active(Minecraft.getInstance()) && TweaksConfig.HANDLER.instance().tpaNotifications) {
                 TpaRequest.parse(message, overlay).ifPresent(this::showRequest);
             }
         });
@@ -51,13 +51,13 @@ public final class HugoSmpTweaks implements ClientModInitializer {
         if (connection == null) return;
         clear();
         current = new TpaToast(client.font, request, accept, () -> {
-            if (client.getConnection() == connection) connection.sendCommand(request.acceptCommand());
+            if (client.getConnection() == connection && HugoServer.active(client)) connection.sendCommand(request.acceptCommand());
         });
         client.gui.toastManager().addToast(current);
     }
 
     private void tick(Minecraft client) {
-        if (current != null && (!TweaksConfig.HANDLER.instance().tpaNotifications || current.finished())) {
+        if (current != null && (!HugoServer.active(client) || !TweaksConfig.HANDLER.instance().tpaNotifications || current.finished())) {
             clear();
         }
         while (accept.consumeClick()) {

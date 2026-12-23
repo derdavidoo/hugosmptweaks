@@ -1,6 +1,7 @@
 package de.hugosmp.tweaks.shop;
 
 import com.mojang.blaze3d.platform.InputConstants;
+import de.hugosmp.tweaks.HugoServer;
 import java.util.Arrays;
 import java.util.function.Supplier;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -50,7 +51,7 @@ public final class ShopController {
     }
 
     private static boolean ready(Minecraft client) {
-        return client.isWindowActive() && client.gui.screen() == null && client.gui.overlay() == null
+        return HugoServer.active(client) && client.isWindowActive() && client.gui.screen() == null && client.gui.overlay() == null
                 && client.getConnection() != null && client.gameMode != null && client.player != null
                 && client.player.isAlive() && !client.player.isSpectator()
                 && client.player.containerMenu == client.player.inventoryMenu
@@ -66,7 +67,7 @@ public final class ShopController {
     }
 
     private void advance(Minecraft client) {
-        if (client.getConnection() != connection || client.player == null || !client.player.isAlive()
+        if (!HugoServer.active(client) || client.getConnection() != connection || client.player == null || !client.player.isAlive()
                 || client.gameMode == null || !client.isWindowActive() || client.gui.overlay() != null) {
             reset();
             return;

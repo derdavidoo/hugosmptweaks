@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.2.1]
+
+- Restrict gameplay features to connections using hugosmp.net, hugosmp.de, or their subdomains.
+
 ## [0.2]
 
 - Reworked for Fabric on Minecraft 26.4.1.
