@@ -24,7 +24,7 @@
     "java": ">=25",
     "fabricloader": ">=${loader_version}",
     "fabric-api": ">=${fabric_version}",
-    "yet_another_config_lib_v3": ">=3.9.12"
+    "yet_another_config_lib_v3": ">=3.9.6"
   },
   "authors": [
     "DerDavidoo"
